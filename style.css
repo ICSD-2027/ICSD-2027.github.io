@@ -21,14 +21,14 @@ body {
 .skip:focus { transform: none; }
 :focus-visible { outline: 3px solid white; outline-offset: 3px; box-shadow: 0 0 0 7px var(--conference-navy); }
 .masthead { background: var(--conference-blue); color: white; }
-.masthead-inner { width: min(90%, 72rem); display: flex; justify-content: space-between; align-items: center; gap: clamp(1.25rem, 3vw, 3rem); padding-block: .6rem; }
+.masthead-inner { width: calc(100% - 2rem); display: flex; justify-content: space-between; align-items: center; gap: clamp(1.25rem, 3vw, 3rem); padding-block: .6rem; }
 .host { display: block; width: min(26vw, 21rem); flex-shrink: 0; }
 .host img {
   display: block;
   width: 100%;
   height: auto;
 }
-.event { min-width: 0; text-align: right; }
+.event { min-width: 0; }
 .event-title { display: block; font-size: clamp(1.125rem, 2.2vw, 1.875rem); line-height: 1.2; text-decoration: none; color: white; }
 .event p { margin: .4rem 0 0; text-align: right; }
 .event p span { padding-inline: .35rem; }
@@ -60,17 +60,22 @@ main section h1, main section h2 { margin: 0 0 .35rem; color: var(--conference-b
 .program p { margin: 0; }
 .program .lecturers-title { margin: 1rem 0 .25rem; font-size: 1rem; }
 .lecturer-list, .roster { margin: 0; padding: 0; list-style: none; }
-.speakers h1 { margin-block-end: 1.5rem; }
-.speakers .lecturer-list li + li { margin-block-start: .625rem; }
-.committees {
+.committees, .speakers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, max-content));
   gap: 1.7rem clamp(1.25rem, 2.5vw, 3rem);
   align-items: start;
 }
-.committees > section { margin: 0; }
-.roster { font-size: .875rem; }
-.roster li + li { margin-top: .28rem; }
+.committees > section, .speakers > section { margin: 0; }
+.roster { display: grid; row-gap: .28rem; font-size: .875rem; }
+.speakers > section, .speakers .roster {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.speakers :is(h1, h2) { grid-column: 1 / -1; }
+.speakers h2 em { color: #B45309; font-size: 1rem; font-weight: 400; }
+.speakers .roster { overflow-wrap: anywhere; }
 .lecturer-list i, .roster .affiliation { font-size: .8rem; font-style: italic; line-height: 1.35; color: var(--muted); }
 .roster .role { white-space: nowrap; }
 footer { background: var(--conference-navy); color: white; padding: .95rem 1rem; font-size: .9rem; }
@@ -82,5 +87,5 @@ footer { background: var(--conference-navy); color: white; padding: .95rem 1rem;
   nav ul { column-gap: 1rem; }
   nav a { padding: .65rem 0 .45rem; }
   .layout { padding-block: 2rem; }
-  .committees { grid-template-columns: 1fr; }
+  .committees, .speakers { grid-template-columns: 1fr; }
 }
